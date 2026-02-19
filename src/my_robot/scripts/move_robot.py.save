@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+
+import rospy
+from geometry_msgs.msg import Twist
+
+def move():
+    rospy.init_node('move_robot_node')
+    pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
+    rate = rospy.Rate(10)
+
+    move_cmd = Twist()
+
+    # Robot maju
+    move_cmd.linear.x = 0.2
+    move_cmd.angular.z = 0.0
+
+    start_time = rospy.Time.now().to_sec()
+
+    while rospy.Time.now().to_sec() - start_time < 3:
+        pub.publish(move_cmd)
+        rate.sleep()
+
+    # Stop
+    move_cmd.linear.x = 0.0
+    pub.publish(move_cmd)
+
+if __name__ == '__main__':
+    try:
+        move()
+    except rospy.ROSInterruptException:
+        pass
